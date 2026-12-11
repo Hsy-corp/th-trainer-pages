@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitation</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px; background: #fff; color: #111; }
+  h1 { color: var(--c); font-size: 34px; margin: 0 0 8px; }
+  a.btn { display: block; background: var(--c); color: #fff; padding: 16px; border-radius: 12px; text-decoration: none; font-weight: 600; margin: 12px 0; }
+  a.btn.alt { background: #f5f5f7; color: var(--c); }
+  code { display: block; word-break: break-all; background: #f5f5f7; padding: 12px; border-radius: 8px; font-size: 13px; margin-top: 8px; }
+  p { color: #6b7280; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="name"></h1>
+  <p>Ton coach t'invite à rejoindre son appli.</p>
+  <a class="btn" id="open">Ouvrir l'appli</a>
+  <a class="btn alt" id="store">Installer l'appli</a>
+  <p>Après l'installation, ouvre simplement l'appli : ton invitation sera reconnue automatiquement (accepte « Autoriser le collage » si iOS le demande).</p>
+  <p>Secours : « J'ai un code d'invitation » dans l'appli, puis ce code :</p>
+  <code id="code"></code>
+</main>
+<script>
+  var BRAND = {
+    name: 'TH Trainer',
+    color: '#E4572E',
+    scheme: 'thtrainer',
+    storeUrl: ''
+  };
+
+  var code = location.hash.slice(1);
+  document.documentElement.style.setProperty('--c', BRAND.color);
+  document.getElementById('name').textContent = BRAND.name;
+  document.getElementById('code').textContent = code;
+  document.getElementById('open').href = BRAND.scheme + '://invite?code=' + encodeURIComponent(code);
+  var store = document.getElementById('store');
+  if (BRAND.storeUrl) store.href = BRAND.storeUrl; else store.style.display = 'none';
+  if (navigator.clipboard) navigator.clipboard.writeText(BRAND.scheme + '-invite:' + code).catch(function () {});
+  if (code) location.href = document.getElementById('open').href;
+</script>
+</body>
+</html>
