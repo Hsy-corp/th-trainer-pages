@@ -26,9 +26,10 @@
 <script>
   var BRAND = {
     name: 'TH Trainer',
-    color: '#E4572E',
+    color: '#2547D0',
     scheme: 'thtrainer',
-    storeUrl: ''
+    iosUrl: '',
+    androidUrl: ''
   };
 
   var code = location.hash.slice(1);
@@ -37,7 +38,9 @@
   document.getElementById('code').textContent = code;
   document.getElementById('open').href = BRAND.scheme + '://invite?code=' + encodeURIComponent(code);
   var store = document.getElementById('store');
-  if (BRAND.storeUrl) store.href = BRAND.storeUrl; else store.style.display = 'none';
+  var isAndroid = /android/i.test(navigator.userAgent);
+  var storeUrl = isAndroid ? BRAND.androidUrl : BRAND.iosUrl;
+  if (storeUrl) { store.href = storeUrl; store.textContent = isAndroid ? 'Installer sur Google Play' : "Installer sur l'App Store"; } else store.style.display = 'none';
   if (navigator.clipboard) navigator.clipboard.writeText(BRAND.scheme + '-invite:' + code).catch(function () {});
   if (code) location.href = document.getElementById('open').href;
 </script>
